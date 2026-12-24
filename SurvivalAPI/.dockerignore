@@ -1,1 +1,30 @@
+# Never bake secrets or local-only files into the image.
+# (environment.txt was copied into the public 1.0/1.1 images by `COPY . /app/`.)
+environment.txt
+.env
+.env.*
+*.pem
+*.key
+
+# Python / tooling junk
 venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.sock
+
+# IDE / OS files
+.idea/
+*.iml
+.DS_Store
+**/.DS_Store
+
+# Build and deploy files not needed at runtime
+Dockerfile
+.dockerignore
+.gitignore
+.releaserc.json
+docker-compose.yml
+docker/
+.git
